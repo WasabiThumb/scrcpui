@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+html, body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    overflow: clip;
+    color: white;
+}
+
+html, body, section {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+[data-section] {
+    opacity: 0;
+    pointer-events: none;
+    /* transition-property: opacity;            */
+    /* transition-duration: 200ms;              */
+    /* transition-timing-function: ease-in-out; */
+}
+
+[data-section][data-active] {
+    opacity: 1;
+    pointer-events: initial;
+}
+
+[data-template] {
+    display: none;
+}

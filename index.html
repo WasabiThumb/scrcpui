@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <title>scrcpui</title>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  </head>
+  <body class="bg-stone-800">
+    <section data-section="listing" class="flex flex-col">
+      <h1 class="p-4 text-2xl text-center font-bold">scrcpui</h1>
+      <div class="p-4 pt-0 grow grid gap-4">
+        <div class="grow h-full rounded-2xl bg-stone-900 p-4 box-border overflow-x-hidden overflow-y-auto">
+          <div class="w-full flex flex-col gap-2" data-role="entries">
+            <span class="block text-center text-sm opacity-25" data-role="status">
+              0 devices found
+            </span>
+            <div class="border-2 border-stone-800 rounded-2xl p-2 select-none cursor-pointer
+                        transition-all duration-200 ease-in-out hover:bg-gray-800
+                        hover:border-gray-700 data-selected:bg-gray-900
+                        data-selected:border-gray-700"
+                 data-template>
+              <div class="flex flex-row">
+                <img class="w-8" src="" alt="" data-role="icon">
+                <div class="grow text-right select-text">
+                  <span class="block font-bold" data-role="name">NAME</span>
+                  <span class="block text-sm opacity-50" data-role="id">ID</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="flex flex-col gap-4 h-full rounded-2xl bg-stone-900 p-4 box-border" data-role="config">
+          <div class="grid gap-2 grid-cols-1 grid-rows-2 sm:grid-cols-2 sm:grid-rows-1">
+            <button class="text-sm box-border bg-gray-800 p-2 pl-4 pr-4 rounded-full cursor-pointer
+                         transition-all ease-in-out duration-200 hover:bg-gray-700 font-bold" data-role="network">
+              Network Action
+            </button>
+            <button class="text-sm block w-full box-border bg-gray-800 p-2 pl-4 pr-4 rounded-full cursor-pointer
+                         transition-all ease-in-out duration-200 hover:bg-gray-700 font-bold" data-role="stream">
+              Start Stream
+            </button>
+          </div>
+          <hr class="border-stone-800">
+          <div class="grow *:block">
+            <label for="input-noAudio">
+              <input id="input-noAudio" data-role="noAudio" type="checkbox" value="false" autocomplete="off">
+              Disable Audio
+            </label>
+            <label for="input-fullscreen">
+              <input id="input-fullscreen" data-role="fullscreen" type="checkbox" value="false" autocomplete="off">
+              Fullscreen
+            </label>
+            <label for="input-crop">
+              Crop:&nbsp;
+              <input id="input-crop" data-role="crop" type="text" value=""
+                     autocomplete="off" placeholder="w:h:x:y" pattern="^\d+:\d+:\d+:\d+$"
+                     class="border-stone-800 border-b-2 invalid:border-red-900 invalid:text-red-500">
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section data-section="log">
+      <div class="p-4 w-full h-full flex flex-col gap-4">
+        <span class="text-center text-2xl font-bold">
+          Log
+        </span>
+        <div class="bg-black grow rounded-2xl p-4 overflow-y-auto" data-role="content">
+        </div>
+        <button class="text-sm block w-full box-border bg-gray-800 p-2 pl-4 pr-4 rounded-2xl cursor-pointer
+                         transition-all ease-in-out duration-200 hover:bg-gray-700 font-bold" data-role="terminate">
+          Terminate
+        </button>
+      </div>
+    </section>
+    <section data-section="task" class="flex justify-center items-center">
+      <div class="flex flex-col gap-8 items-center">
+        <span class="text-4xl font-bold" data-role="title">Title</span>
+        <img class="w-24 inline-block" data-role="icon" src="" alt="" aria-hidden="true">
+        <button class="text-2xl bg-gray-800 p-2 pl-4 pr-4 rounded-full cursor-pointer
+                       transition-all ease-in-out duration-200 disabled:cursor-not-allowed
+                       hover:bg-gray-700 disabled:bg-stone-700 disabled:opacity-50" data-role="action" disabled>
+          Button
+        </button>
+      </div>
+    </section>
+    <script type="module" src="/src/renderer.ts"></script>
+  </body>
+</html>
