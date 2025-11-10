@@ -28,7 +28,7 @@ Currently, a fix is available on [this branch by joranmarcy](https://github.com/
 You may build it from source or use [this binary for Linux x86-64](https://mega.nz/file/laJETBpB#-Otpfe75PaUwij-cTsfhsJxj9Dx8vEotTLTCNYQHM0k)
 courtesy of me. To use this version with scrcpui:
 
-1. Locate the toolchain directory (``~/config/scrcpui/tool``).
+1. Locate the toolchain directory (``~/.config/scrcpui/tool``).
 2. Create a directory for the patched version of scrcpy, e.g. ``3.3.1-quest``.
 3. Extract the ``.tar.gz`` into the newly created directory or otherwise place
    the ``scrcpy``/``scrcpy.exe``, ``adb``/``adb.exe`` and ``scrcpy-server`` files inside.
